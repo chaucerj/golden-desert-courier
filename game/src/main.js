@@ -1,5 +1,5 @@
 // main.js — game state, input, physics, quest chain for
-// Golden Desert Courier. Screenshot modes: ?shot=map|oasis|canyon
+// Golden Desert Courier. Screenshot modes: ?shot=map|oasis|canyon|tower
 // place the rider deterministically through the same render code.
 
 import { WORLD, PARCELS, SCATTER, STORMS, REFILL_POINTS, PHARMACIST, KEEPER, nearestRoutePoint } from "./world.js";
@@ -324,6 +324,20 @@ function setupShot(mode) {
     st.fuel = 0.68; st.water = 0.55; st.sunset = 1;
     seedTrail(-0.45, 18);
     updateCamera();
+  } else if (mode === "tower") {
+    // Final approach at sunset: watchtower, keeper and camel in frame,
+    // dashed route leading in, delivery prompt up.
+    st.stage = 1; st.carrying = true;
+    st.target = { ...KEEPER };
+    st.player = { x: 3670, y: 945, angle: -0.35, speed: 180, steer: 0 };
+    st.score = 1150; st.parcelsGot = 9;
+    st.parcels.forEach((pc, i) => { pc.taken = i < 9; });
+    st.timeLeft = 48; st.elapsed = 162;
+    st.fuel = 0.42; st.water = 0.31; st.sunset = 0.92;
+    st.prompt = "按 E 把药箱交给守望者 · Press E to deliver the medicine";
+    seedTrail(-0.35, 18);
+    camFixed = true;
+    st.cam = { x: 3300, y: 430 };
   } else if (mode === "map") {
     st.stage = 1; st.carrying = true;
     st.target = { ...KEEPER };

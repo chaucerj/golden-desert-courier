@@ -57,8 +57,8 @@ python3 -m http.server 8000
 # 打开 http://127.0.0.1:8000/
 ```
 
-截图模式（确定性摆放，同一套渲染代码）：`?shot=map`、`?shot=oasis`、`?shot=canyon`。
-Screenshot modes (deterministic placement, same render code): `?shot=map`, `?shot=oasis`, `?shot=canyon`.
+截图模式（确定性摆放，同一套渲染代码）：`?shot=map`、`?shot=oasis`、`?shot=canyon`、`?shot=tower`。
+Screenshot modes (deterministic placement, same render code): `?shot=map`, `?shot=oasis`, `?shot=canyon`, `?shot=tower`.
 
 ## 结构 Structure
 
@@ -72,7 +72,7 @@ game/
     hud.js          任务面板、小地图、全图、仪表 HUD & maps
     audio.js        WebAudio 合成音效 Synthesized audio
     main.js         状态、输入、物理、任务链 Game logic
-screenshots/        1-map.jpg · 2-oasis.jpg · 3-canyon.jpg
+screenshots/        1-map.jpg · 2-oasis.jpg · 3-canyon.jpg · 4-tower.jpg
 main.ts             打包入口（复制 game/ 与 screenshots/，生成 dossier.json）
 LICENSE             MIT
 ```
